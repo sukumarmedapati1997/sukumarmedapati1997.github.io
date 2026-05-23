@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sukumar Medapati | Portfolio</title>
+    <style>
+        /* Modern Design System Tokens */
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --radius: 8px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 1050px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 2rem;
+        }
+
+        /* Sidebar Styling */
+        aside {
+            background: var(--bg-surface);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            height: fit-content;
+            position: sticky;
+            top: 2rem;
+        }
+
+        .profile-section {
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .profile-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-title {
+            font-size: 1rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .contact-link {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            word-break: break-all;
+        }
+
+        .contact-link:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            display: inline-block;
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            text-align: center;
+            padding: 0.75rem;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .sidebar-block {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-block h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.25rem;
+        }
+
+        .pill-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .pill {
+            background: var(--bg-primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Main Content Styling */
+        main {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        section {
+            background: var(--bg-surface);
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        section h2 {
+            font-size: 1.4rem;
+            color: var(--text-main);
+            margin-bottom: 1.25rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        .summary-text {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .card {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .card-subtitle {
+            font-size: 0.95rem;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .card-meta {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        .card h5 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+            font-style: italic;
+        }
+
+        .bullet-list {
+            margin-top: 0.75rem;
+            padding-left: 1.25rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .bullet-list li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            aside {
+                position: relative;
+                top: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <aside>
+        <div class="profile-section">
+            <h1 class="profile-name">Sukumar Medapati</h1>
+            <div class="profile-title">Data Analyst & Analytics Engineer</div>
+            <a href="mailto:sukumarmedapati1997@gmail.com" class="contact-link">sukumarmedapati1997@gmail.com</a>
+            <a href="https://linkedin.com/in/medapati-sukumar-295405115" target="_blank" class="contact-link">linkedin.com/in/medapati-sukumar-295405115</a>
+            <span class="contact-link">Lockport, Illinois</span>
+            <a href="https://linkedin.com/in/medapati-sukumar-295405115" target="_blank" class="btn">Connect on LinkedIn</a>
+        </div>
+
+        <div class="sidebar-block">
+            <h4>Technical Skills</h4>
+            <div class="pill-container">
+                <span class="pill">SQL</span>
+                <span class="pill">Python</span>
+                <span class="pill">Power BI</span>
+                <span class="pill">Tableau</span>
+                <span class="pill">Excel</span>
+                <span class="pill">Pandas</span>
+                <span class="pill">NumPy</span>
+                <span class="pill">Scikit-learn</span>
+                <span class="pill">EDA</span>
+                <span class="pill">C</span>
+            </div>
+        </div>
+
+        <div class="sidebar-block">
+            <h4>Certifications</h4>
+            <div class="pill-container">
+                <span class="pill">HackerRank SQL Certified</span>
+                <span class="pill">Google AI Fundamentals</span>
+                <span class="pill">Accenture Data Analytics</span>
+                <span class="pill">Tutedude Data Science</span>
+            </div>
+        </div>
+    </aside>
+
+    <main>
+        
+        <section id="about">
+            <h2>Professional Summary</h2>
+            <p class="summary-text">
+                Data professional with over 4 years of experience extracting, modeling, and analyzing high-volume operational and quality data metrics within Amazon’s global ecosystem. Combines a proven corporate record of analytical excellence with advanced graduate training in Data Science. Skilled at translating complex raw datasets into interactive, executive-ready visuals that eliminate pipeline bottlenecks and mitigate operational risk.
+            </p>
+        </section>
+
+        <section id="experience">
+            <h2>Professional Experience</h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Quality Specialist</div>
+                        <div class="card-subtitle">Amazon</div>
+                    </div>
+                    <div class="card-meta">
+                        <strong>Jul 2021 – Dec 2023</strong><br>Hyderabad, India
+                    </div>
+                </div>
+                <h5>Recipient of 4 Performance Excellence Awards ("Associate of the Month" / "Quality Champion")</h5>
+                <ul class="bullet-list">
+                    <li>Extracted, compiled, and aggregated daily quality and operational KPI datasets using SQL to deliver structured ad-hoc insights to leadership.</li>
+                    <li>Identified critical workflow bottlenecks via trend analysis, contributing to an estimated 15% reduction in team defect rates.</li>
+                    <li>Developed and audited centralized documentation for data dictionaries and process metrics to maximize reporting granularity for stakeholders.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Quality Analyst</div>
+                        <div class="card-subtitle">Amazon</div>
+                    </div>
+                    <div class="card-meta">
+                        <strong>Jan 2020 – Jul 2021</strong><br>Hyderabad, India
+                    </div>
+                </div>
+                <ul class="bullet-list">
+                    <li>Successfully audited and processed high-volume operational data distributions, ensuring top-tier data reliability across production lines.</li>
+                    <li>Modeled performance metrics to evaluate operational risk profiles and built targeted defect-reduction updates alongside management teams.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">SDS Associate</div>
+                        <div class="card-subtitle">Amazon</div>
+                    </div>
+                    <div class="card-meta">
+                        <strong>Nov 2019 – Jan 2020</strong><br>Hyderabad, India
+                    </div>
+                </div>
+                <ul class="bullet-list">
+                    <li>Processed high-volume customer data distributions with complete baseline accuracy under strict SLA turnaround timelines.</li>
+                    <li>Maintained strict system information standards by flagging data inconsistencies and escalating technical anomalies directly to engineering leads.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Technical Projects</h2>
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Call Centre Performance Analytics Dashboard</div>
+                        <div class="card-subtitle">Power BI, Python, SQL</div>
+                    </div>
+                    <div class="card-meta">
+                        Lewis University Project
+                    </div>
+                </div>
+                <ul class="bullet-list">
+                    <li>Engineered an interactive Power BI dashboard tracking crucial performance indicators including AHT, FCR, and SLA compliance metrics.</li>
+                    <li>Executed Exploratory Data Analysis (EDA) and hypothesis testing using Python to discover the root causes of consumer dissatisfaction shifts.</li>
+                    <li>Applied time-series analysis to model call volumes, providing data-backed scheduling insights to maximize workforce resource allocation.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Master of Science in Data Science</div>
+                        <div class="card-subtitle">Lewis University — Romeoville, IL</div>
+                    </div>
+                    <div class="card-meta">
+                        <strong>Graduation: May 2026</strong><br>GPA: 3.94 / 4.0
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <div class="card-title">Bachelor of Technology in Electronics & Communication Eng.</div>
+                        <div class="card-subtitle">B V Raju Institute of Technology — Telangana, India</div>
+                    </div>
+                    <div class="card-meta">
+                        <strong>Graduation: May 2019</strong>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
